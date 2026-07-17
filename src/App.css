@@ -1,0 +1,205 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f6f6fe;
+}
+
+.app {
+  text-align: center;
+  padding: 50px;
+  min-height: 100vh;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+.app h1 {
+  color: #494c5f;
+  margin-bottom: 30px;
+}
+
+.toggle-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 50px;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: white;
+  width: 300px;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.4s ease,
+    color 0.4s ease;
+}
+
+.featured {
+  background: linear-gradient(135deg, #7b6ef6, #5d54e6);
+  color: white;
+  transform: scale(1.05);
+}
+
+.card h2 {
+  margin-bottom: 20px;
+}
+
+.card h1 {
+  font-size: 50px;
+  margin-bottom: 25px;
+  transition: all 0.3s ease;
+}
+
+.card ul {
+  list-style: none;
+  margin-bottom: 25px;
+}
+
+.card li {
+  padding: 15px 0;
+  border-top: 1px solid #ddd;
+}
+
+.card li:last-child {
+  border-bottom: 1px solid #ddd;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #6d5dfc;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+button:hover {
+  opacity: 0.9;
+  transform: translateY(-3px);
+}
+
+button {
+  transition: 0.3s;
+}
+/* Toggle Switch */
+
+.switch {
+  position: relative;
+  width: 60px;
+  height: 30px;
+}
+
+.switch input {
+  display: none;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background: #6d5dfc;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  left: 3px;
+  top: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+.switch input:checked + .slider::before {
+  transform: translateX(30px);
+}
+.active-label {
+  color: #6d5dfc;
+  font-weight: bold;
+}
+
+.toggle-container span {
+  transition: 0.3s;
+}
+@media (max-width: 900px) {
+  .cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .featured {
+    transform: scale(1);
+  }
+
+  .card {
+    width: 90%;
+    max-width: 350px;
+  }
+}
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 18px 35px rgba(0,0,0,0.15);
+}
+.featured:hover {
+  transform: scale(1.08);
+}
+.theme-btn {
+  margin-bottom: 30px;
+  width: auto;
+  padding: 12px 24px;
+}
+
+.app.dark {
+  background: #121212;
+  min-height: 100vh;
+}
+
+.app.dark h1 {
+  color: white;
+}
+
+.app.dark .toggle-container span {
+  color: #ddd;
+}
+
+.app.dark .active-label {
+  color: #9d8cff;
+}
+
+.app.dark .card {
+  background: #1f1f1f;
+  color: white;
+}
+
+.app.dark li {
+  border-color: #444;
+}
+
+.app.dark button {
+  background: #8b7cff;
+}
